@@ -1,4 +1,4 @@
-FROM nginx:alpine
-COPY index.html /usr/share/nginx/html/index.html
-RUN sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+FROM busybox:latest
+COPY index.html /www/index.html
 EXPOSE 8080
+CMD ["httpd", "-f", "-v", "-p", "0.0.0.0:8080", "-h", "/www"]
